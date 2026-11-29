@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Practical {{ n }}{% endblock %}
+{% block content %}
+<h1>{{ mod.TITLE }}</h1>
+<form method="post">
+{% for f in mod.FIELDS %}
+<label for="{{ f.name }}">{{ f.label }}</label>
+{% if f.kind == "textarea" %}
+<textarea id="{{ f.name }}" name="{{ f.name }}" rows="{{ f.rows or 4 }}">{{ values[f.name] }}</textarea>
+{% elif f.kind == "select" %}
+<select id="{{ f.name }}" name="{{ f.name }}">
+{% for o in f.options %}<option value="{{ o }}" {% if values[f.name] == o %}selected{% endif %}>{{ o }}</option>{% endfor %}
+</select>
+{% else %}
+<input id="{{ f.name }}" name="{{ f.name }}" type="text" value="{{ values[f.name] }}">
+{% endif %}
+{% endfor %}
+<button type="submit">Run</button>
+</form>
+{% if output %}
+<h2>Output</h2>
+<pre>{{ output }}</pre>
+{% endif %}
+{% endblock %}
